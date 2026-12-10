@@ -1,0 +1,1851 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f7fc;
+    color: #17233c;
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+
+.navbar {
+    min-height: 75px;
+    padding: 15px 8%;
+    background: #071b36;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.navbar nav a {
+    color: #dce7f7;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.navbar nav a:hover {
+    color: #f5bd4f;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 420px;
+    padding: 85px 10%;
+    background: linear-gradient(120deg, #071b36, #123e72);
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    color: #d99d28;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 60px);
+    line-height: 1.15;
+    margin: 18px 0;
+}
+
+.hero h1 span {
+    color: #f5bd4f;
+}
+
+.hero p {
+    max-width: 560px;
+    color: #d5e0ef;
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #f5bd4f;
+    color: #071b36;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: 800;
+}
+
+.hero-btn:hover {
+    background: #ffd477;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 84%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: -35px auto 55px;
+    position: relative;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(20, 40, 80, 0.08);
+    border: 1px solid #e6ebf3;
+}
+
+.stat-card h2 {
+    font-size: 32px;
+    color: #174c88;
+}
+
+.stat-card p {
+    color: #65738a;
+    font-size: 14px;
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 35px 0;
+    margin-bottom: 25px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 29px;
+    margin: 7px 0;
+    color: #102846;
+}
+
+.section-heading p {
+    color: #718096;
+    font-size: 14px;
+}
+
+/* FORMS */
+
+.forms {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.form-card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #e5eaf2;
+    box-shadow: 0 5px 20px rgba(20, 40, 80, 0.05);
+}
+
+.form-card h3 {
+    font-size: 19px;
+    margin-bottom: 22px;
+    color: #153d68;
+}
+
+.form-card label {
+    display: block;
+    margin: 14px 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 6px;
+    outline: none;
+    font-family: inherit;
+}
+
+.form-card input:focus,
+.search-form input:focus {
+    border-color: #2874bd;
+    box-shadow: 0 0 0 3px rgba(40, 116, 189, 0.1);
+}
+
+.form-card button,
+.search-form button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 6px;
+    background: #174c88;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.form-card button:hover,
+.search-form button:hover {
+    background: #0b315d;
+}
+
+/* SEARCH */
+
+.search-form {
+    display: flex;
+    gap: 12px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    outline: none;
+    font-family: inherit;
+}
+
+.search-form button {
+    width: 130px;
+    margin-top: 0;
+}
+
+/* ITEM CARDS */
+
+.item-card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 13px;
+    border-radius: 9px;
+    border: 1px solid #e6ebf3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.item-card h3 {
+    color: #173d68;
+    font-size: 16px;
+}
+
+.item-card p {
+    color: #718096;
+    font-size: 13px;
+}
+
+.selected {
+    border: 2px solid #d99d28;
+}
+
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.status.lost {
+    background: #ffe7e7;
+    color: #c03939;
+}
+
+.status.found {
+    background: #e1f8e9;
+    color: #208447;
+}
+
+.item-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.item-actions a,
+.back-link {
+    color: #174c88;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.score {
+    color: #16834c;
+    font-size: 14px;
+}
+
+.empty-message {
+    padding: 20px;
+    background: white;
+    color: #718096;
+    border-radius: 8px;
+}
+
+.results {
+    margin-top: 25px;
+}
+
+.results > h3 {
+    margin-bottom: 15px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #071b36;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 50px;
+}
+
+footer h2 {
+    color: #f5bd4f;
+    margin-bottom: 5px;
+}
+
+footer p {
+    color: #d5e0ef;
+    font-size: 13px;
+}
+
+footer small {
+    display: block;
+    margin-top: 15px;
+    color: #9cacc2;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .navbar nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 65px 7%;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .forms {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        margin-top: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-form button {
+        width: 100%;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+}
+
+/* ================================
+   SPOTIT ORANGE & WHITE THEME
+================================ */
+
+body {
+    background: #fffaf5;
+    color: #333333;
+}
+
+/* Navbar */
+.navbar {
+    background: #f47721;
+    color: white;
+}
+
+.navbar nav a {
+    color: white;
+}
+
+.navbar nav a:hover {
+    color: #ffe2c7;
+}
+
+.logo {
+    color: white;
+}
+
+/* Hero section */
+.hero {
+    background: linear-gradient(120deg, #f47721, #ff9b45);
+    color: white;
+}
+
+.hero h1 span {
+    color: #fff0d9;
+}
+
+.hero p {
+    color: white;
+}
+
+.tag {
+    color: #e96b16;
+}
+
+/* Hero button */
+.hero-btn {
+    background: white;
+    color: #e96b16;
+}
+
+.hero-btn:hover {
+    background: #fff0df;
+}
+
+/* Main sections and cards */
+.stat-card,
+.form-card,
+.item-card {
+    background: white;
+    border: 1px solid #ffe0c2;
+}
+
+.stat-card h2 {
+    color: #f47721;
+}
+
+.section-heading h2 {
+    color: #333333;
+}
+
+/* Form buttons */
+.form-card button,
+.search-form button {
+    background: #f47721;
+    color: white;
+}
+
+.form-card button:hover,
+.search-form button:hover {
+    background: #d95e0c;
+}
+
+/* Input focus */
+.form-card input:focus,
+.search-form input:focus {
+    border-color: #f47721;
+    box-shadow: 0 0 0 3px rgba(244, 119, 33, 0.12);
+}
+
+/* Item headings */
+.item-card h3 {
+    color: #d95e0c;
+}
+
+.selected {
+    border: 2px solid #f47721;
+}
+
+/* Match score */
+.score {
+    color: #e96b16;
+}
+
+/* Links */
+.item-actions a,
+.back-link {
+    color: #e96b16;
+}
+
+/* Footer */
+footer {
+    background: #f47721;
+    color: white;
+}
+
+footer h2 {
+    color: white;
+}
+
+footer p,
+footer small {
+    color: #fff4e9;
+}
+
+/* Search and empty message */
+.empty-message {
+    background: white;
+    border: 1px solid #ffe0c2;
+}
+
+/* ===== SPOTIT BRAND IMPROVEMENTS ===== */
+
+/* Deeper orange navigation header */
+.navbar {
+    background: #C94F0B;
+    min-height: 75px;
+    box-shadow: 0 3px 12px rgba(90, 35, 0, 0.18);
+}
+
+/* Custom SpotIt logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo-mark {
+    width: 38px;
+    height: 38px;
+    border: 3px solid white;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-size: 21px;
+    font-weight: 800;
+    color: #C94F0B;
+    background: white;
+}
+
+.logo-mark::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 5px;
+    background: white;
+    border-radius: 5px;
+    right: -11px;
+    bottom: -5px;
+    transform: rotate(48deg);
+}
+
+/* Make hero tagline white */
+.hero .tag {
+    color: #FFFFFF;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* Improve navigation hover */
+.navbar nav a:hover {
+    color: #FFE0C2;
+}
+
+/* =====================================
+   SPOTIT - REVA UNIVERSITY THEME
+===================================== */
+
+/* Main background */
+body {
+    background: #EEEEEE;
+    color: #292929;
+}
+
+/* Navigation bar */
+.navbar {
+    background: #F1F1F1;
+    color: #333333;
+    border-bottom: 3px solid #F58200;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.logo {
+    color: #E87913;
+}
+
+.logo-mark {
+    background: #F58200;
+    color: white;
+    border-color: #F58200;
+}
+
+.logo-mark::after {
+    background: #F58200;
+}
+
+.navbar nav a {
+    color: #D96D0A;
+    font-weight: 700;
+}
+
+.navbar nav a:hover {
+    color: #A94E00;
+}
+
+/* Hero section */
+.hero {
+    background: #F58200;
+    color: white;
+}
+
+.hero h1 {
+    color: #FFFFFF;
+}
+
+.hero h1 span {
+    color: #FFF0D9;
+}
+
+.hero .tag {
+    color: #FFFFFF;
+}
+
+.hero p {
+    color: #FFFFFF;
+}
+
+/* Hero button */
+.hero-btn {
+    background: white;
+    color: #E87913;
+    border: 2px solid white;
+}
+
+.hero-btn:hover {
+    background: #FFF0DF;
+}
+
+/* Main content */
+.container {
+    color: #292929;
+}
+
+/* Statistics cards */
+.stat-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E2E2;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.stat-card h2 {
+    color: #F58200;
+}
+
+.stat-card p {
+    color: #555555;
+}
+
+/* Section headings */
+.section-heading h2 {
+    color: #292929;
+}
+
+.section-heading p {
+    color: #666666;
+}
+
+.section-heading .tag {
+    color: #E87913;
+}
+
+/* Forms */
+.form-card {
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.form-card h3 {
+    color: #D96D0A;
+}
+
+.form-card label {
+    color: #333333;
+}
+
+.form-card input {
+    background: #FFFFFF;
+    border: 1px solid #CCCCCC;
+    color: #333333;
+}
+
+.form-card input:focus,
+.search-form input:focus {
+    border-color: #F58200;
+    box-shadow: 0 0 0 3px rgba(245,130,0,0.12);
+}
+
+/* Orange buttons */
+.form-card button,
+.search-form button {
+    background: #F58200;
+    color: white;
+}
+
+.form-card button:hover,
+.search-form button:hover {
+    background: #D96D0A;
+}
+
+/* Search */
+.search-form input {
+    background: white;
+    border: 1px solid #CCCCCC;
+    color: #333333;
+}
+
+/* Item cards */
+.item-card {
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.item-card h3 {
+    color: #333333;
+}
+
+.item-card p {
+    color: #666666;
+}
+
+.selected {
+    border: 2px solid #F58200;
+}
+
+/* Match score */
+.score {
+    color: #D96D0A;
+}
+
+/* Links */
+.item-actions a,
+.back-link {
+    color: #E87913;
+}
+
+.item-actions a:hover,
+.back-link:hover {
+    color: #A94E00;
+}
+
+/* Footer */
+footer {
+    background: #F58200;
+    color: white;
+}
+
+footer h2,
+footer p,
+footer small {
+    color: white;
+}
+
+/* Empty messages */
+.empty-message {
+    background: white;
+    border: 1px solid #E0E0E0;
+    color: #666666;
+}
+
+/* =================================
+   SPOTIT OPENING / SPLASH SCREEN
+================================= */
+
+#splash-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #F58200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#splash-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.splash-content {
+    color: white;
+    animation: splashAppear 0.8s ease;
+}
+
+.splash-logo {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 18px;
+    border: 4px solid white;
+    border-radius: 25px;
+    background: white;
+    color: #F58200;
+    font-size: 58px;
+    font-weight: 800;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 25px rgba(100, 45, 0, 0.2);
+}
+
+.splash-content h1 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.splash-content p {
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+.splash-content small {
+    display: block;
+    margin-top: 18px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.loader {
+    width: 42px;
+    height: 42px;
+    margin: auto;
+    border: 4px solid rgba(255,255,255,0.35);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    animation: splashSpin 0.8s linear infinite;
+}
+
+@keyframes splashSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes splashAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   SPOTIT - PREMIUM OPENING SCREEN
+========================================= */
+
+#splash-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        145deg,
+        #FF8500,
+        #F47700,
+        #FF9500
+    );
+
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.65s ease,
+                visibility 0.65s ease;
+}
+
+#splash-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.splash-content {
+    width: 100%;
+    padding: 25px;
+    text-align: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* CIRCULAR S LOGO */
+
+.splash-emblem {
+    width: clamp(105px, 20vw, 155px);
+    height: clamp(105px, 20vw, 155px);
+    border-radius: 50%;
+    background: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    margin-bottom: 45px;
+
+    box-shadow: 0 8px 25px rgba(120, 55, 0, 0.15);
+}
+
+.splash-emblem span {
+    color: #F58200;
+    font-size: clamp(65px, 12vw, 105px);
+    font-weight: 900;
+    line-height: 1;
+}
+
+/* Magnifying glass handle on S logo */
+
+.splash-emblem::after {
+    content: "";
+    position: absolute;
+
+    width: 42px;
+    height: 17px;
+
+    background: white;
+    border-radius: 20px;
+
+    right: -26px;
+    bottom: -10px;
+
+    transform: rotate(48deg);
+}
+
+/* SPOTIT WORD */
+
+.splash-word {
+    color: white;
+    font-size: clamp(65px, 12vw, 105px);
+    font-weight: 900;
+    line-height: 1;
+    margin: 0 0 25px;
+
+    display: inline-flex;
+    align-items: baseline;
+}
+
+/* Custom letter i without its normal dot */
+
+.splash-i {
+    display: inline-block;
+    position: relative;
+
+    width: 0.24em;
+    height: 0.78em;
+
+    margin: 0 2px;
+}
+
+/* White vertical stem of i */
+
+.splash-i-stem {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+
+    width: 0.13em;
+    height: 0.55em;
+
+    background: white;
+    border-radius: 5px;
+
+    transform: translateX(-50%);
+}
+
+/* BLUE MAGNIFYING GLASS EMOJI */
+
+.drop-glass {
+    position: absolute;
+    z-index: 5;
+
+    left: 50%;
+    top: -1.1em;
+
+    display: block;
+    width: max-content;
+
+    font-family: "Apple Color Emoji",
+                 "Segoe UI Emoji",
+                 "Noto Color Emoji",
+                 sans-serif;
+
+    font-size: 0.58em;
+    line-height: 1;
+
+    opacity: 0;
+
+    transform: translateX(-50%);
+
+    animation: glassDrop 1.25s
+        cubic-bezier(.34, 1.56, .64, 1)
+        0.45s forwards;
+}
+
+/* Falling, bouncing and landing */
+
+@keyframes glassDrop {
+
+    0% {
+        top: -1.1em;
+        opacity: 0;
+        transform: translateX(-50%) rotate(-35deg);
+    }
+
+    60% {
+        top: -0.12em;
+        opacity: 1;
+        transform: translateX(-50%) rotate(15deg);
+    }
+
+    78% {
+        top: -0.25em;
+        transform: translateX(-50%) rotate(-8deg);
+    }
+
+    90% {
+        top: -0.14em;
+        transform: translateX(-50%) rotate(4deg);
+    }
+
+    100% {
+        top: -0.18em;
+        opacity: 1;
+        transform: translateX(-50%) rotate(0deg);
+    }
+}
+
+/* SUBTITLE */
+
+.splash-subtitle {
+    color: white;
+    font-size: clamp(15px, 3vw, 25px);
+    font-weight: 500;
+    margin: 0 0 65px;
+}
+
+/* CIRCULAR LOADER */
+
+.splash-loader {
+    width: 62px;
+    height: 62px;
+
+    border: 5px solid rgba(255,255,255,0.30);
+    border-top-color: white;
+
+    border-radius: 50%;
+
+    animation: splashSpin 0.9s linear infinite;
+
+    margin-bottom: 65px;
+}
+
+@keyframes splashSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* TAGLINE */
+
+.splash-tagline {
+    color: white;
+    font-size: clamp(16px, 3vw, 25px);
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .splash-emblem {
+        margin-bottom: 40px;
+    }
+
+    .splash-subtitle {
+        margin-bottom: 48px;
+    }
+
+    .splash-loader {
+        width: 54px;
+        height: 54px;
+        margin-bottom: 55px;
+    }
+}
+
+/* =====================================
+   SPOTIT - CAPITAL I + DROPPING GLASS
+===================================== */
+
+/* Keep every letter at the same size */
+.splash-word {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: clamp(65px, 12vw, 105px);
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+/* Real uppercase I */
+.capital-I {
+    position: relative;
+    display: inline-block;
+    font: inherit;
+    line-height: inherit;
+    color: #FFFFFF;
+}
+
+/* Blue magnifying glass */
+.capital-I .drop-glass {
+    position: absolute;
+    display: block;
+
+    left: 50%;
+    top: -0.85em;
+
+    font-family: "Apple Color Emoji",
+                 "Segoe UI Emoji",
+                 "Noto Color Emoji",
+                 sans-serif;
+
+    font-size: 0.43em;
+    line-height: 1;
+
+    opacity: 0;
+    z-index: 10;
+    white-space: nowrap;
+
+    animation: glassLandOnI 1.35s
+        cubic-bezier(.22, .75, .35, 1.2)
+        0.35s forwards;
+}
+
+/* Drop from above and settle over the I */
+@keyframes glassLandOnI {
+    0% {
+        top: -1.5em;
+        opacity: 0;
+        transform: translateX(-50%) rotate(-35deg);
+    }
+
+    65% {
+        top: -0.78em;
+        opacity: 1;
+        transform: translateX(-50%) rotate(12deg);
+    }
+
+    80% {
+        top: -0.90em;
+        transform: translateX(-50%) rotate(-7deg);
+    }
+
+    92% {
+        top: -0.78em;
+        transform: translateX(-50%) rotate(3deg);
+    }
+
+    100% {
+        top: -0.82em;
+        opacity: 1;
+        transform: translateX(-50%) rotate(0deg);
+    }
+}
+
+
+
+
+
+/* ==========================================
+   SPOTIT - WEBSITE ANIMATIONS
+========================================== */
+
+/* 1. DASHBOARD CARD HOVER ANIMATION */
+
+.stat-card,
+.item-card,
+.form-card,
+.booking-card,
+.search-card {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.stat-card:hover,
+.item-card:hover,
+.form-card:hover,
+.booking-card:hover,
+.search-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(232, 121, 19, 0.16);
+    border-color: #F5A623;
+}
+
+
+/* 2. BUTTON CLICK ANIMATION */
+
+button,
+.primary-btn,
+a.button {
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+}
+
+button:hover,
+.primary-btn:hover,
+a.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.13);
+}
+
+button:active,
+.primary-btn:active,
+a.button:active {
+    transform: scale(0.95);
+}
+
+
+/* 3. SEARCH BAR ANIMATION */
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border: 1px solid #F5A623;
+    box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.18);
+    transition: box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+
+/* 4. SMART MATCH SUCCESS ANIMATION */
+
+/* Add class "match-success" to a successful match */
+.match-success {
+    animation: matchPop 0.65s ease both;
+    border: 2px solid #36A269 !important;
+    border-radius: 12px;
+}
+
+@keyframes matchPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.88);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Success notification */
+
+.alert-success,
+.success-message {
+    animation: successSlide 0.5s ease both;
+}
+
+@keyframes successSlide {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 5. PAGE CONTENT ENTRANCE ANIMATION */
+
+.page-animate {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s ease,
+                transform 0.7s ease;
+}
+
+.page-animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ==================================
+   SPOTIT DASHBOARD
+================================== */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.language-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#language-selector {
+    padding: 9px 12px;
+    background: white;
+    color: #333333;
+    border: 1px solid #D6D6D6;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dashboard-section {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 25px;
+}
+
+.dashboard-heading {
+    margin-bottom: 25px;
+}
+
+.dashboard-heading h2 {
+    font-size: 30px;
+    color: #333333;
+    margin: 10px 0;
+}
+
+.dashboard-heading p {
+    color: #666666;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.dashboard-card {
+    display: block;
+    text-decoration: none;
+    background: #FFFFFF;
+    padding: 25px 20px;
+    border-radius: 15px;
+    border: 1px solid #D6D6D6;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-7px);
+    border-color: #F5A623;
+    box-shadow: 0 12px 25px rgba(232,121,19,0.15);
+}
+
+.dashboard-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card h3 {
+    color: #D96D0A;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.dashboard-card p {
+    color: #666666;
+    font-size: 14px;
+    margin: 0;
+}
+
+@media (max-width: 850px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-section {
+        padding: 15px;
+    }
+}
+
+
+/* 1. Dashboard card hover */
+.dashboard-card,
+.stat-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover,
+.stat-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* 2. Search focus */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border: 2px solid #F58200;
+    box-shadow: 0 0 8px rgba(245, 130, 0, 0.2);
+    transition: 0.25s ease;
+}
+
+/* 3. Button click */
+button,
+.btn {
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:active,
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* 4. Smart match success */
+.match-card {
+    animation: matchPop 0.5s ease;
+}
+
+@keyframes matchPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    70% {
+        transform: scale(1.04);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 5. Page fade-in */
+body {
+    animation: pageFade 0.7s ease;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Accessibility: respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border: 2px solid #F58200;
+    box-shadow: 0 0 8px rgba(245, 130, 0, 0.2);
+    transition: 0.25s ease;
+}
+
+
+/* =====================================
+   SPOTIT MATCH FOUND SUCCESS ANIMATION
+===================================== */
+
+.match-success-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    background: #E8F5E9;
+    border: 1px solid #81C784;
+    border-left: 6px solid #2E9D50;
+
+    border-radius: 14px;
+    padding: 20px;
+    margin: 25px 0;
+
+    position: relative;
+    overflow: hidden;
+
+    animation: successSlide 0.7s ease both;
+}
+
+/* Animated green checkmark */
+
+.success-icon {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #2E9D50;
+    color: white;
+
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: bold;
+
+    animation: checkPop 0.6s ease 0.3s both;
+}
+
+/* Success text */
+
+.success-content h3 {
+    color: #218838;
+    font-size: 21px;
+    margin: 0 0 6px;
+}
+
+.success-content p {
+    color: #3D6845;
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Sparkle */
+
+.success-sparkle {
+    margin-left: auto;
+    font-size: 28px;
+    animation: sparkle 1.5s ease-in-out infinite;
+}
+
+/* Matching items heading */
+
+.matched-heading {
+    color: #333333;
+    margin: 25px 0 15px;
+}
+
+/* Matching result animation */
+
+.match-result-card {
+    border: 1px solid #81C784;
+    animation: resultAppear 0.6s ease both;
+}
+
+.match-result-card .score {
+    color: #218838;
+    font-size: 16px;
+}
+
+/* No match banner */
+
+.no-match-banner {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    background: #FFF3E5;
+    border: 1px solid #F5C58B;
+    border-radius: 12px;
+
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.no-match-banner > span {
+    font-size: 30px;
+}
+
+.no-match-banner h3 {
+    color: #E87913;
+    margin: 0 0 5px;
+}
+
+.no-match-banner p {
+    color: #666666;
+    margin: 0;
+}
+
+/* Animations */
+
+@keyframes successSlide {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes checkPop {
+    0% {
+        transform: scale(0) rotate(-45deg);
+    }
+
+    70% {
+        transform: scale(1.2) rotate(10deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        transform: scale(1) rotate(0);
+    }
+
+    50% {
+        transform: scale(1.25) rotate(15deg);
+    }
+}
+
+@keyframes resultAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile support */
+
+@media (max-width: 600px) {
+    .match-success-banner {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .success-icon {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        font-size: 24px;
+    }
+
+    .success-content h3 {
+        font-size: 18px;
+    }
+
+    .success-sparkle {
+        font-size: 20px;
+    }
+}
+
+
+/* =========================================
+   SMART MATCHES - SEPARATE DASHBOARD SECTION
+========================================= */
+
+#smart-matches {
+    scroll-margin-top: 30px;
+}
+
+.smart-match-card {
+    background: #FFFFFF;
+    border: 1px solid #D6D6D6;
+    border-left: 5px solid #2E9D50;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: 0.3s ease;
+}
+
+.smart-match-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+}
+
+.smart-match-items {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 25px;
+}
+
+.smart-match-item h3 {
+    color: #333333;
+    margin: 12px 0 6px;
+}
+
+.smart-match-item p {
+    color: #666666;
+}
+
+.match-connection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: #218838;
+}
+
+.match-connection span {
+    font-size: 30px;
+    animation: sparkle 1.5s infinite;
+}
+
+.match-connection strong {
+    font-size: 20px;
+}
+
+.match-connection small {
+    color: #666666;
+}
+
+.no-smart-matches {
+    background: #FFFFFF;
+    border: 1px solid #D6D6D6;
+    border-radius: 14px;
+    text-align: center;
+    padding: 45px 25px;
+}
+
+.no-match-icon {
+    font-size: 45px;
+}
+
+.no-smart-matches h3 {
+    color: #E87913;
+    margin: 15px 0 8px;
+}
+
+.no-smart-matches p {
+    color: #666666;
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+    .smart-match-items {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .match-connection {
+        padding: 12px;
+    }
+}

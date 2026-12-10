@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SpotIt | Campus Lost & Found</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+
+<body>
+
+<!-- ================= SPLASH SCREEN ================= -->
+
+<div id="splash-screen">
+    <div class="splash-content">
+
+        <div class="splash-emblem">
+            <span>S</span>
+        </div>
+
+        <h1 class="splash-word">
+            Spot<span class="capital-I">I
+                <span class="drop-glass">🔍</span>
+            </span>t
+        </h1>
+
+        <p class="splash-subtitle">
+            Smart Campus Lost & Found Matcher
+        </p>
+
+        <div class="splash-loader"></div>
+
+        <p class="splash-tagline">
+            Find it. Match it. Recover it.
+        </p>
+
+    </div>
+</div>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="language-area">
+        <span>🌐</span>
+
+        <select id="language-selector"
+                aria-label="Select language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="bn">বাংলা</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+        </select>
+    </div>
+
+    <div class="logo">
+        <span class="logo-mark">S</span>
+        <span>SpotIt</span>
+    </div>
+
+    <nav>
+        <a href="#dashboard" data-i18n="home">Dashboard</a>
+        <a href="#report" data-i18n="reportNav">Report Item</a>
+        <a href="#items" data-i18n="itemsNav">All Items</a>
+    </nav>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="tag" data-i18n="heroTag">
+            SMART CAMPUS RECOVERY PLATFORM
+        </span>
+
+        <h1>
+            <span data-i18n="heroLine1">Lost Something?</span><br>
+            <span data-i18n="heroLine2">Let's Spot It.</span>
+        </h1>
+
+        <p data-i18n="heroDescription">
+            Find your missing belongings with intelligent matching.
+            Report lost and found items and let SpotIt connect them.
+        </p>
+
+        <a href="#report" class="hero-btn" data-i18n="getStarted">
+            Get Started →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section id="dashboard" class="dashboard-section">
+
+    <div class="dashboard-heading">
+
+        <span class="tag" data-i18n="dashboardTag">
+            CAMPUS DASHBOARD
+        </span>
+
+        <h2 data-i18n="welcome">Welcome to SpotIt!</h2>
+
+        <p data-i18n="dashboardDesc">
+            Your campus lost and found dashboard.
+        </p>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <!-- REPORT LOST -->
+
+        <a href="#report" class="dashboard-card">
+
+            <div class="dashboard-icon">📦</div>
+
+            <h3 data-i18n="lostCard">Report Lost Item</h3>
+
+            <p data-i18n="lostDesc">
+                Report something missing.
+            </p>
+
+        </a>
+
+
+        <!-- REPORT FOUND -->
+
+        <a href="#report" class="dashboard-card">
+
+            <div class="dashboard-icon">🎒</div>
+
+            <h3 data-i18n="foundCard">Report Found Item</h3>
+
+            <p data-i18n="foundDesc">
+                Report something you found.
+            </p>
+
+        </a>
+
+
+        <!-- SMART MATCHES: DIFFERENT SECTION -->
+
+        <a href="#smart-matches" class="dashboard-card">
+
+            <div class="dashboard-icon">✨</div>
+
+            <h3 data-i18n="matchesCard">Smart Matches</h3>
+
+            <p data-i18n="matchesDesc">
+                View possible item matches.
+            </p>
+
+        </a>
+
+
+        <!-- ALL REPORTS -->
+
+        <a href="#items" class="dashboard-card">
+
+            <div class="dashboard-icon">📋</div>
+
+            <h3 data-i18n="allCard">All Reports</h3>
+
+            <p data-i18n="allDesc">
+                Browse campus reports.
+            </p>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<main class="container">
+
+
+<!-- ================= STATISTICS ================= -->
+
+<section class="stats">
+
+    <div class="stat-card">
+        <h2>{{ total }}</h2>
+        <p>Total Reports</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ lost_count }}</h2>
+        <p>Lost Items</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ found_count }}</h2>
+        <p>Found Items</p>
+    </div>
+
+</section>
+
+
+<!-- ================= REPORT ITEM ================= -->
+
+<section id="report" class="section">
+
+    <div class="section-heading">
+
+        <span class="tag">REPORT BELONGINGS</span>
+
+        <h2>Report an Item</h2>
+
+        <p>
+            Tell us what happened.
+            We'll help find the right match.
+        </p>
+
+    </div>
+
+    <div class="forms">
+
+        <!-- LOST FORM -->
+
+        <form action="/add" method="POST" class="form-card">
+
+            <h3>🔴 I Lost Something</h3>
+
+            <input type="hidden"
+                   name="item_type"
+                   value="lost">
+
+            <label>Item Name</label>
+
+            <input type="text"
+                   name="name"
+                   placeholder="Example: Blue Water Bottle"
+                   required>
+
+            <label>Category</label>
+
+            <input type="text"
+                   name="category"
+                   placeholder="Example: Bottle"
+                   required>
+
+            <label>Color</label>
+
+            <input type="text"
+                   name="color"
+                   placeholder="Example: Blue"
+                   required>
+
+            <label>Last Seen Location</label>
+
+            <input type="text"
+                   name="location"
+                   placeholder="Example: Library"
+                   required>
+
+            <button type="submit">Find My Item</button>
+
+        </form>
+
+
+        <!-- FOUND FORM -->
+
+        <form action="/add" method="POST" class="form-card">
+
+            <h3>🟢 I Found Something</h3>
+
+            <input type="hidden"
+                   name="item_type"
+                   value="found">
+
+            <label>Item Name</label>
+
+            <input type="text"
+                   name="name"
+                   placeholder="Example: Black Backpack"
+                   required>
+
+            <label>Category</label>
+
+            <input type="text"
+                   name="category"
+                   placeholder="Example: Bag"
+                   required>
+
+            <label>Color</label>
+
+            <input type="text"
+                   name="color"
+                   placeholder="Example: Black"
+                   required>
+
+            <label>Found At Location</label>
+
+            <input type="text"
+                   name="location"
+                   placeholder="Example: Classroom"
+                   required>
+
+            <button type="submit">Submit Found Item</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TRIE SEARCH ================= -->
+
+<section id="search" class="section">
+
+    <div class="section-heading">
+
+        <span class="tag">TRIE PREFIX SEARCH</span>
+
+        <h2>Search for Items</h2>
+
+        <p>
+            Type the beginning of an item name to find reports.
+        </p>
+
+    </div>
+
+    <form action="/" method="GET" class="search-form">
+
+        <input type="text"
+               name="q"
+               value="{{ query }}"
+               placeholder="Try searching: blu, bag, phone...">
+
+        <button type="submit">Search</button>
+
+    </form>
+
+
+    {% if query %}
+
+    <div class="results">
+
+        <h3>Search results for "{{ query }}"</h3>
+
+        {% if search_results %}
+
+            {% for item in search_results %}
+
+            <div class="item-card">
+
+                <div>
+                    <h3>{{ item.name }}</h3>
+
+                    <p>
+                        {{ item.category }} ·
+                        {{ item.color }} ·
+                        {{ item.location }}
+                    </p>
+                </div>
+
+                <span class="status {{ item.item_type }}">
+                    {{ item.item_type|upper }}
+                </span>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No matching items found.</p>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- ================= INDIVIDUAL MATCHING RESULTS ================= -->
+
+{% if selected_item is defined %}
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <span class="tag">SMART MATCHING ENGINE</span>
+
+        <h2>Matching Results</h2>
+
+        <p>Reports similar to your submitted item.</p>
+
+    </div>
+
+
+    <!-- SELECTED ITEM -->
+
+    <div class="item-card selected">
+
+        <div>
+            <h3>{{ selected_item.name }}</h3>
+
+            <p>
+                {{ selected_item.category }} ·
+                {{ selected_item.color }} ·
+                {{ selected_item.location }}
+            </p>
+        </div>
+
+        <span class="status {{ selected_item.item_type }}">
+            {{ selected_item.item_type|upper }}
+        </span>
+
+    </div>
+
+
+    {% if matches %}
+
+    <!-- SUCCESS ANIMATION -->
+
+    <div class="match-success-banner">
+
+        <div class="success-icon">✓</div>
+
+        <div class="success-content">
+
+            <h3>Match Found!</h3>
+
+            <p>
+                Great news! SpotIt found
+                {{ matches|length }}
+                possible matching item(s).
+            </p>
+
+        </div>
+
+        <div class="success-sparkle">✨</div>
+
+    </div>
+
+
+    <h3 class="matched-heading">
+        Your Matching Items
+    </h3>
+
+
+    {% for match in matches %}
+
+    <div class="item-card match-result-card">
+
+        <div>
+
+            <h3>{{ match.item.name }}</h3>
+
+            <p>
+                {{ match.item.category }} ·
+                {{ match.item.color }} ·
+                {{ match.item.location }}
+            </p>
+
+        </div>
+
+        <strong class="score">
+            {{ match.score }}/5 Match
+        </strong>
+
+    </div>
+
+    {% endfor %}
+
+
+    {% else %}
+
+    <div class="no-match-banner">
+
+        <span>🔍</span>
+
+        <div>
+
+            <h3>No Match Found Yet</h3>
+
+            <p>
+                Your report has been saved.
+                Check again when more items are reported.
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <a href="/" class="back-link">
+        ← Back to Home
+    </a>
+
+</section>
+
+{% endif %}
+
+
+<!-- =================================================
+     NEW SEPARATE SMART MATCHES SECTION
+================================================= -->
+
+<section id="smart-matches" class="section">
+
+    <div class="section-heading">
+
+        <span class="tag">SMART MATCHING ENGINE</span>
+
+        <h2>Smart Matches</h2>
+
+        <p>
+            SpotIt automatically connects similar lost and found reports.
+        </p>
+
+    </div>
+
+
+    {% if smart_matches %}
+
+        {% for match in smart_matches %}
+
+        <div class="smart-match-card">
+
+            <div class="smart-match-items">
+
+
+                <!-- LOST ITEM -->
+
+                <div class="smart-match-item">
+
+                    <span class="status lost">LOST</span>
+
+                    <h3>{{ match.lost.name }}</h3>
+
+                    <p>
+                        {{ match.lost.category }} ·
+                        {{ match.lost.color }} ·
+                        {{ match.lost.location }}
+                    </p>
+
+                </div>
+
+
+                <!-- MATCH SCORE -->
+
+                <div class="match-connection">
+
+                    <span>✨</span>
+
+                    <strong>{{ match.score }}/5</strong>
+
+                    <small>Match</small>
+
+                </div>
+
+
+                <!-- FOUND ITEM -->
+
+                <div class="smart-match-item">
+
+                    <span class="status found">FOUND</span>
+
+                    <h3>{{ match.found.name }}</h3>
+
+                    <p>
+                        {{ match.found.category }} ·
+                        {{ match.found.color }} ·
+                        {{ match.found.location }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+        <div class="no-smart-matches">
+
+            <div class="no-match-icon">🔍</div>
+
+            <h3>No Smart Matches Yet</h3>
+
+            <p>
+                No matching lost and found pairs are available right now.
+                When a matching report is found, it will appear here.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- ================= ALL REPORTS ================= -->
+
+<section id="items" class="section">
+
+    <div class="section-heading">
+
+        <span class="tag">CAMPUS REPORTS</span>
+
+        <h2>Recently Reported Items</h2>
+
+        <p>
+            Browse all lost and found reports submitted on campus.
+        </p>
+
+    </div>
+
+
+    {% if items %}
+
+        {% for item in items %}
+
+        <div class="item-card">
+
+            <div>
+
+                <h3>{{ item.name }}</h3>
+
+                <p>
+                    {{ item.category }} ·
+                    {{ item.color }} ·
+                    {{ item.location }}
+                </p>
+
+            </div>
+
+
+            <div class="item-actions">
+
+                <span class="status {{ item.item_type }}">
+                    {{ item.item_type|upper }}
+                </span>
+
+                <a href="{{ url_for('show_matches', item_id=item.id) }}">
+                    View Matches
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="empty-message">
+            No reports yet. Be the first to report an item!
+        </p>
+
+    {% endif %}
+
+</section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h2>🔍SpotIt</h2>
+
+    <p>Smart Campus Lost and Found Matcher</p>
+
+    <p>Built by Team Byte Crew</p>
+
+    <small>© 2026 SpotIt. All rights reserved.</small>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
