@@ -244,6 +244,7 @@ def get_dashboard_data():
 # ---------------- HOME PAGE ----------------
 
 @app.route("/")
+@app.route("/api/index")
 def home():
     items, total, lost_count, found_count = get_dashboard_data()
     query = request.args.get("q", "").strip()
