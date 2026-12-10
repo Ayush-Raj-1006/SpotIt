@@ -1,11 +1,25 @@
-
 from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
 import re
+import os
+import shutil
 
-app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-DATABASE = "spotit.db"
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE_DIR, "templates"),
+    static_folder=os.path.join(BASE_DIR, "static"),
+)
+
+# Use /tmp on Vercel (writable), local spotit.db on your PC
+LOCAL_DB = os.path.join(BASE_DIR, "spotit.db")
+if os.environ.get("VERCEL"):
+    DATABASE = "/tmp/spotit.db"
+    if not os.path.exists(DATABASE) and os.path.exists(LOCAL_DB):
+        shutil.copyfile(LOCAL_DB, DATABASE)
+else:
+    DATABASE = LOCAL_DB
 
 
 # ---------------- DATABASE ----------------
@@ -18,7 +32,6 @@ def get_db():
 
 def initialize_database():
     conn = get_db()
-
     conn.execute("""
         CREATE TABLE IF NOT EXISTS items (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -30,9 +43,12 @@ def initialize_database():
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
-
     conn.commit()
     conn.close()
+
+
+# Run database setup on startup (works on both Vercel and local)
+initialize_database()
 
 
 # ---------------- TRIE DATA STRUCTURE ----------------
@@ -114,9 +130,7 @@ def find_matches(item_id):
         conn.close()
         return []
 
-    opposite_type = (
-        "found" if item["item_type"] == "lost" else "lost"
-    )
+    opposite_type = "found" if item["item_type"] == "lost" else "lost"
 
     candidates = conn.execute("""
         SELECT * FROM items
@@ -137,10 +151,7 @@ def find_matches(item_id):
                 "score": score
             })
 
-    matches.sort(
-        key=lambda result: result["score"],
-        reverse=True
-    )
+    matches.sort(key=lambda result: result["score"], reverse=True)
 
     return matches
 
@@ -148,7 +159,6 @@ def find_matches(item_id):
 # ---------------- GLOBAL SMART MATCHING ----------------
 
 def get_smart_matches():
-
     conn = get_db()
 
     lost_items = conn.execute("""
@@ -167,31 +177,21 @@ def get_smart_matches():
 
     smart_matches = []
 
-    # Compare every lost item with every found item
     for lost in lost_items:
-
         for found in found_items:
-
-            # Categories must match
             if lost["category"].strip().lower() != found["category"].strip().lower():
                 continue
 
             score = calculate_score(lost, found)
 
-            # Add valid matching pairs
             if score > 0:
-
                 smart_matches.append({
                     "lost": lost,
                     "found": found,
                     "score": score
                 })
 
-    # Highest matching score first
-    smart_matches.sort(
-        key=lambda match: match["score"],
-        reverse=True
-    )
+    smart_matches.sort(key=lambda match: match["score"], reverse=True)
 
     return smart_matches
 
@@ -199,20 +199,14 @@ def get_smart_matches():
 # ---------------- PREFIX SEARCH ----------------
 
 def search_items(prefix):
-
     conn = get_db()
-
-    rows = conn.execute(
-        "SELECT * FROM items"
-    ).fetchall()
-
+    rows = conn.execute("SELECT * FROM items").fetchall()
     conn.close()
 
     trie = Trie()
 
     for row in rows:
         words = get_keywords(row["name"])
-
         for word in words:
             trie.insert(word)
 
@@ -222,7 +216,6 @@ def search_items(prefix):
 
     for row in rows:
         words = get_keywords(row["name"])
-
         if words.intersection(matching_names):
             results.append(row)
 
@@ -232,7 +225,6 @@ def search_items(prefix):
 # ---------------- DASHBOARD DATA ----------------
 
 def get_dashboard_data():
-
     conn = get_db()
 
     items = conn.execute("""
@@ -243,16 +235,8 @@ def get_dashboard_data():
     conn.close()
 
     total = len(items)
-
-    lost_count = sum(
-        1 for item in items
-        if item["item_type"] == "lost"
-    )
-
-    found_count = sum(
-        1 for item in items
-        if item["item_type"] == "found"
-    )
+    lost_count = sum(1 for item in items if item["item_type"] == "lost")
+    found_count = sum(1 for item in items if item["item_type"] == "found")
 
     return items, total, lost_count, found_count
 
@@ -261,29 +245,19 @@ def get_dashboard_data():
 
 @app.route("/")
 def home():
-
     items, total, lost_count, found_count = get_dashboard_data()
-
     query = request.args.get("q", "").strip()
-
     search_results = search_items(query) if query else []
-
-    # IMPORTANT: Generate all global matching pairs
     smart_matches = get_smart_matches()
 
     return render_template(
         "index.html",
-
         items=items,
-
         total=total,
         lost_count=lost_count,
         found_count=found_count,
-
         query=query,
         search_results=search_results,
-
-        # Send matching pairs to Smart Matches section
         smart_matches=smart_matches
     )
 
@@ -292,7 +266,6 @@ def home():
 
 @app.route("/add", methods=["POST"])
 def add_item():
-
     item_type = request.form.get("item_type", "").lower()
     name = request.form.get("name", "").strip()
     category = request.form.get("category", "").strip()
@@ -321,16 +294,13 @@ def add_item():
     conn.commit()
     conn.close()
 
-    return redirect(
-        url_for("show_matches", item_id=item_id)
-    )
+    return redirect(url_for("show_matches", item_id=item_id))
 
 
 # ---------------- DISPLAY INDIVIDUAL MATCHES ----------------
 
 @app.route("/matches/<int:item_id>")
 def show_matches(item_id):
-
     conn = get_db()
 
     item = conn.execute(
@@ -344,28 +314,19 @@ def show_matches(item_id):
         return "Item not found.", 404
 
     matches = find_matches(item_id)
-
-    # Generate global matches for the dashboard too
     smart_matches = get_smart_matches()
-
     items, total, lost_count, found_count = get_dashboard_data()
 
     return render_template(
         "index.html",
-
         selected_item=item,
         matches=matches,
-
         items=items,
-
         total=total,
         lost_count=lost_count,
         found_count=found_count,
-
         query="",
         search_results=[],
-
-        # IMPORTANT: Pass global matching data
         smart_matches=smart_matches
     )
 
@@ -373,10 +334,6 @@ def show_matches(item_id):
 # ---------------- RUN WEBSITE ----------------
 
 if __name__ == "__main__":
-
-    initialize_database()
-
     print("SpotIt website is starting...")
     print("Open http://127.0.0.1:5000 in your browser")
-
     app.run(debug=True)
